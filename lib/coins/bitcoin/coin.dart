@@ -187,8 +187,6 @@ class Bitcoin implements Coin {
     xpub = xpub.substring(xpub.indexOf("]") + 1, xpub.lastIndexOf("/"));
 
     unawaited(() async {
-      final start = Stopwatch()..start();
-      print("generating addresses");
       for (final wallet in wallets) {
         // generate addresses, or otherwise it will fail to sign
         for (var i = 0; i < 500; i++) {
@@ -197,7 +195,6 @@ class Bitcoin implements Coin {
           wallet.getAddress(addressIndex: AddressIndex.increase());
         }
       }
-      print("addresses generated in: ${start.elapsedMilliseconds / 1000}s");
     }());
     return BDKWalletWrapper(
       wallets: wallets,

@@ -2,6 +2,7 @@ import 'package:cupcake/gen/assets.gen.dart';
 import 'package:cupcake/l10n/app_localizations.dart';
 import 'package:cupcake/utils/config.dart';
 import 'package:cupcake/views/about_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 class AboutWidget extends StatefulWidget {
@@ -50,6 +51,7 @@ class _AboutWidgetState extends State<AboutWidget> {
   String? title;
 
   Future<void> _debugTrigger() async {
+    if (!kDebugMode) return;
     if (easterEgg.isEmpty) {
       if (CupcakeConfig.instance.debug) return;
       CupcakeConfig.instance.debug = true;

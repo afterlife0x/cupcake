@@ -20,7 +20,6 @@ class LitecoinWalletCreation extends WalletCreation {
   final AppLocalizations L;
 
   Future<void> errorHandler(final Object error) async {
-    print("error: $error");
     return;
   }
 

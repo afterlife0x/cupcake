@@ -46,11 +46,13 @@ abstract class SecurityBackupViewModelBase extends ViewModel with Store {
       showNumboard: true,
       onConfirm: () async {
         try {
-          await form.first.value;
-        } catch (e) {
-          print(e);
+          final value = await form.first.value;
+          if (value.isNotEmpty) {
+            isLocked = false;
+          }
+        } catch (_) {
+          // Keep the security and backup screen locked on verification errors.
         }
-        isLocked = false;
       },
       errorHandler: errorHandler,
       enableBiometric: false,

@@ -43,7 +43,6 @@ class MoneroWalletCreation extends WalletCreation {
   final coin = Monero();
 
   Future<void> errorHandler(final Object error) async {
-    print("error: $error");
     return;
   }
 

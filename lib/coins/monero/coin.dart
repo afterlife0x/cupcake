@@ -31,9 +31,8 @@ class Monero implements Coin {
       // ignore: deprecated_member_use
       monero.isLibOk();
       return true;
-    } catch (e) {
+    } catch (_) {
       if (CupcakeConfig.instance.debug) {
-        print("monero.dart: isLibOk failed: $e");
         return false;
       }
     }

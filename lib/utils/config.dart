@@ -20,6 +20,7 @@ class CupcakeConfig {
     required this.oldSecureStorage,
     required this.didFoundInsecureBiometric,
     required this.canUseInsecureBiometric,
+    this.multisigNetwork = false,
   });
 
   factory CupcakeConfig.fromJson(final Map<String, dynamic> json) {
@@ -34,6 +35,7 @@ class CupcakeConfig {
       oldSecureStorage: json['oldSecureStorage'] ?? {},
       didFoundInsecureBiometric: json['didFoundInsecureBiometric'] ?? false,
       canUseInsecureBiometric: json['canUseInsecureBiometric'] ?? false,
+      multisigNetwork: json['multisigNetwork'] ?? false,
     );
   }
   CoinWalletInfo? lastWallet;
@@ -57,6 +59,11 @@ class CupcakeConfig {
   bool didFoundInsecureBiometric;
   bool canUseInsecureBiometric;
 
+  /// Lets multisig, and only multisig, reach a Monero node: it needs one to
+  /// see a group's funds and build payments. Off by default, so Cupcake
+  /// stays offline unless the user chooses otherwise.
+  bool multisigNetwork;
+
   Map<String, dynamic> toJson() {
     return {
       'lastWallet': lastWallet,
@@ -69,6 +76,7 @@ class CupcakeConfig {
       'debug': debug,
       'didFoundInsecureBiometric': didFoundInsecureBiometric,
       'canUseInsecureBiometric': canUseInsecureBiometric,
+      'multisigNetwork': multisigNetwork,
     };
   }
 

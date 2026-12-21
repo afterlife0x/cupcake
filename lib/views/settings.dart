@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:cupcake/coins/abstract/wallet.dart';
+import 'package:cupcake/utils/biometric_secret.dart';
 import 'package:cupcake/utils/secure_storage.dart';
 import 'package:cupcake/view_model/settings_view_model.dart';
 import 'package:cupcake/views/abstract.dart';
+import 'package:cupcake/views/multisig_screen.dart';
 import 'package:cupcake/views/open_wallet.dart';
 import 'package:cupcake/views/ui_playground.dart';
 import 'package:cupcake/views/widgets/buttons/long_primary.dart';
@@ -50,32 +54,41 @@ class SettingsView extends AbstractView {
               );
             },
           ),
-        Observer(
-          builder: (final context) {
-            return BooleanConfigElement(
-              title: L.settings_biometricsEnabled_title,
-              subtitleEnabled: null,
-              subtitleDisabled: null,
-              value: viewModel.biometricEnabled,
-              onChange: (final bool value) async {
-                if (value) {
-                  await OpenWallet(
-                    coinWalletInfo: viewModel.wallet.walletInfo,
-                    enableBiometric: true,
-                  ).push(context);
-                }
-                viewModel.biometricEnabled = false;
-                final map = await secureStorage.readAll();
-                for (final key in map.keys) {
-                  if (map[key]!.startsWith("UI.")) {
-                    await secureStorage.delete(key: key);
+        // Multisig (beta) is the only part of Cupcake that may go online.
+        if (Platform.isIOS ||
+            (Platform.isAndroid && const bool.fromEnvironment('CAKE_ANDROID_MULTISIG')))
+          const MultisigNetworkSwitch(),
+        // Biometric unlock needs the native item that only Face ID or Touch ID
+        // can read (BiometricSecret); without it the PIN is typed.
+        if (BiometricSecret.supported)
+          Observer(
+            builder: (final context) {
+              return BooleanConfigElement(
+                title: L.settings_biometricsEnabled_title,
+                subtitleEnabled: null,
+                subtitleDisabled: null,
+                value: viewModel.biometricEnabled,
+                onChange: (final bool value) async {
+                  if (value) {
+                    await OpenWallet(
+                      coinWalletInfo: viewModel.wallet.walletInfo,
+                      enableBiometric: true,
+                    ).push(context);
                   }
-                }
-                viewModel.save();
-              },
-            );
-          },
-        ),
+                  viewModel.biometricEnabled = false;
+                  await BiometricSecret.deleteAll();
+                  // Plain copies made by earlier versions.
+                  final map = await secureStorage.readAll();
+                  for (final key in map.keys) {
+                    if (key.startsWith("UI.")) {
+                      await secureStorage.delete(key: key);
+                    }
+                  }
+                  viewModel.save();
+                },
+              );
+            },
+          ),
         if (viewModel.debug || viewModel.canUseInsecureBiometric)
           Observer(
             builder: (final context) {

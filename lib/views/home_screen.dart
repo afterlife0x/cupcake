@@ -1,3 +1,7 @@
+import 'package:guardian_transfer/guardian_transfer.dart';
+import 'package:cupcake/views/guardian_scanner.dart';
+import 'package:cupcake/views/multisig_screen.dart';
+import 'dart:io';
 import 'package:cupcake/coins/abstract/wallet_info.dart';
 import 'package:cupcake/gen/assets.gen.dart';
 import 'package:cupcake/utils/types.dart';
@@ -150,6 +154,23 @@ class HomeScreen extends AbstractView {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        FutureBuilder<bool>(
+          future: GuardianTransfer.available,
+          builder: (final context, final snapshot) => snapshot.data == true
+              ? LongSecondaryButton(
+                  T,
+                  text: guardianStrings(context).offlineGuardians,
+                  onPressed: () => GuardianTransfer.openCustodyPage(context, scanGuardian),
+                )
+              : const SizedBox.shrink(),
+        ),
+        // Beta: sign with a multisig group, phones side by side.
+        if (Platform.isIOS || (Platform.isAndroid && const bool.fromEnvironment('CAKE_ANDROID_MULTISIG')))
+          LongSecondaryButton(
+            T,
+            text: L.multisig,
+            onPressed: () => MultisigScreen.open(context),
+          ),
         LongSecondaryButton(
           T,
           onPressed: () {

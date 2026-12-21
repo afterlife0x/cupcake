@@ -63,9 +63,7 @@ abstract class BarcodeScannerViewModelBase extends ViewModel with Store {
     for (final inp in URQRData.parse(urCodes).inputs) {
       try {
         l.add(int.parse(inp.split("/")[1].split("-")[0]));
-      } catch (e) {
-        print(e);
-      }
+      } catch (_) {}
     }
     return l;
   }

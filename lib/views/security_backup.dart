@@ -1,9 +1,5 @@
-import 'dart:convert';
-
 import 'package:cupcake/coins/abstract/wallet.dart';
 import 'package:cupcake/coins/abstract/wallet_seed_detail.dart';
-import 'package:cupcake/utils/config.dart';
-import 'package:cupcake/utils/secure_storage.dart';
 import 'package:cupcake/utils/types.dart';
 import 'package:cupcake/view_model/security_backup_view_model.dart';
 import 'package:cupcake/views/abstract.dart';
@@ -48,38 +44,6 @@ class SecurityBackup extends AbstractView {
   Future<List<WalletSeedDetail>> getDetails() async {
     var details = await viewModel.wallet.seedDetails();
     details = details.where((final e) => e.type == WalletSeedDetailType.text).toList();
-    if (CupcakeConfig.instance.debug) {
-      final secrets = await secureStorage.readAll();
-
-      details.addAll(
-        List.generate(
-          secrets.keys.length,
-          (final index) {
-            final key = secrets.keys.elementAt(index);
-            return WalletSeedDetail(
-              type: WalletSeedDetailType.text,
-              name: key,
-              value: secrets[key] ?? "unknown",
-            );
-          },
-        ),
-      );
-      details.addAll(
-        List.generate(
-          CupcakeConfig.instance.toJson().keys.length,
-          (final index) {
-            final key = CupcakeConfig.instance.toJson().keys.elementAt(index);
-            return WalletSeedDetail(
-              type: WalletSeedDetailType.text,
-              name: key,
-              value: const JsonEncoder.withIndent('    ').convert(
-                CupcakeConfig.instance.toJson()[key],
-              ),
-            );
-          },
-        ),
-      );
-    }
     return details;
   }
 }

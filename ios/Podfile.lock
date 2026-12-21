@@ -1,6 +1,10 @@
 PODS:
   - bdk_flutter (0.31.3):
     - Flutter
+  - cake_multisig (0.1.0):
+    - Flutter
+  - cake_nearby (0.1.0):
+    - Flutter
   - cw_mweb (0.0.1):
     - Flutter
   - DKImagePickerController/Core (4.3.9):
@@ -50,6 +54,8 @@ PODS:
   - flutter_native_splash (2.4.3):
     - Flutter
   - flutter_secure_storage (6.0.0):
+    - Flutter
+  - guardian_transfer (0.1.0):
     - Flutter
   - haptic_feedback (0.5.1):
     - Flutter
@@ -106,6 +112,8 @@ PODS:
 
 DEPENDENCIES:
   - bdk_flutter (from `.symlinks/plugins/bdk_flutter/ios`)
+  - cake_multisig (from `.symlinks/plugins/cake_multisig/ios`)
+  - cake_nearby (from `.symlinks/plugins/cake_nearby/ios`)
   - cw_mweb (from `.symlinks/plugins/cw_mweb/ios`)
   - fast_scanner (from `.symlinks/plugins/fast_scanner/ios`)
   - file_picker (from `.symlinks/plugins/file_picker/ios`)
@@ -113,6 +121,7 @@ DEPENDENCIES:
   - flutter_inappwebview_ios (from `.symlinks/plugins/flutter_inappwebview_ios/ios`)
   - flutter_native_splash (from `.symlinks/plugins/flutter_native_splash/ios`)
   - flutter_secure_storage (from `.symlinks/plugins/flutter_secure_storage/ios`)
+  - guardian_transfer (from `.symlinks/plugins/guardian_transfer/ios`)
   - haptic_feedback (from `.symlinks/plugins/haptic_feedback/ios`)
   - image_picker_ios (from `.symlinks/plugins/image_picker_ios/ios`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
@@ -137,6 +146,10 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   bdk_flutter:
     :path: ".symlinks/plugins/bdk_flutter/ios"
+  cake_multisig:
+    :path: ".symlinks/plugins/cake_multisig/ios"
+  cake_nearby:
+    :path: ".symlinks/plugins/cake_nearby/ios"
   cw_mweb:
     :path: ".symlinks/plugins/cw_mweb/ios"
   fast_scanner:
@@ -151,6 +164,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/flutter_native_splash/ios"
   flutter_secure_storage:
     :path: ".symlinks/plugins/flutter_secure_storage/ios"
+  guardian_transfer:
+    :path: ".symlinks/plugins/guardian_transfer/ios"
   haptic_feedback:
     :path: ".symlinks/plugins/haptic_feedback/ios"
   image_picker_ios:
@@ -176,6 +191,8 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   bdk_flutter: cef9180019b4c6b67a3e3dfb74611683fe140107
+  cake_multisig: ee768641dd61326e18b270142eca6a574209fc65
+  cake_nearby: 2288ebe80cf39028d55a1df5128de9b8c717b045
   cw_mweb: 3aea2fb35b2bd04d8b2d21b83216f3b8fb768d85
   DKImagePickerController: 946cec48c7873164274ecc4624d19e3da4c1ef3c
   DKPhotoGallery: b3834fecb755ee09a593d7c9e389d8b5d6deed60
@@ -185,6 +202,7 @@ SPEC CHECKSUMS:
   flutter_inappwebview_ios: b89ba3482b96fb25e00c967aae065701b66e9b99
   flutter_native_splash: c32d145d68aeda5502d5f543ee38c192065986cf
   flutter_secure_storage: 1ed9476fba7e7a782b22888f956cce43e2c62f13
+  guardian_transfer: ab5bf469a9cb710c377cd14c42ab575c75fabd9c
   haptic_feedback: fd1d8509833f58f164fc12122c0357fa9b2750e0
   image_picker_ios: e0ece4aa2a75771a7de3fa735d26d90817041326
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e

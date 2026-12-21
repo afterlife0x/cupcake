@@ -57,10 +57,7 @@ abstract class ViewModel {
   ThemeData? _tcache;
 
   BuildContext? get c => scaffoldKey.currentContext ?? _c;
-  bool get mounted {
-    if (c == null) print("c is null");
-    return c?.mounted ?? false;
-  }
+  bool get mounted => c?.mounted ?? false;
 
   Future<void> errorHandler(final Object e) => callThrowable(() => throw e, L.create_wallet);
 

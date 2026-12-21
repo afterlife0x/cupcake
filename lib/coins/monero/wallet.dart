@@ -177,7 +177,6 @@ class MoneroWallet implements CoinWallet {
       }
       return seed.encode(lang, coin);
     } catch (e) {
-      print("polyseedDart failed: $e");
       // this is fine, we don't care
       return null;
     }

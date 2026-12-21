@@ -27,11 +27,20 @@ migrate_working_dir/
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
+pubspec_overrides.yaml*
 .flutter-plugins
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
 /build/
+
+# Xcode and Flutter-generated local state
+**/xcuserdata/
+*.xcuserstate
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/ephemeral/
+**/Pods/
 
 # Symbolication related
 app.*.symbols
@@ -55,3 +64,16 @@ missing_translations.txt
 *.g.dart
 
 android/.kotlin/sessions/*.salive
+
+# Local reference build products
+/ios/.cocoapods-cache/
+/ios/build/
+/.dependency-cache/
+/.env.local
+/.cache/
+**/rust/target/
+**/.dart_tool/
+**/__pycache__/
+**/*.mobileprovision
+**/*.p12
+**/*.xcuserstate

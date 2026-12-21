@@ -64,8 +64,8 @@ class _GuardedGestureDetectorState extends State<GuardedGestureDetector> {
                   setState(() {
                     isProcessing = false;
                   });
-                } catch (e) {
-                  print("error setting state: $e");
+                } catch (_) {
+                  // The widget may have been disposed while the action finished.
                 }
               }
             },

@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:cupcake/utils/config.dart';
 import 'package:cupcake/utils/form/abstract_value_outcome.dart';
+import 'package:cupcake/utils/pin_verifier.dart';
 import 'package:cupcake/utils/secure_storage.dart';
 
 class FlutterSecureStorageValueOutcome implements ValueOutcome {
@@ -17,21 +18,45 @@ class FlutterSecureStorageValueOutcome implements ValueOutcome {
   final bool canWrite;
   final bool verifyMatching;
 
+  String get _verifierKey => "FlutterSecureStorageValueOutcome._$key";
+
+  /// The input [encode] just verified, as a digest: [decode] right after
+  /// does not run the slow hash again.
+  static String? _justVerified;
+
+  String _token(final String input) => sha256.convert(utf8.encode("$key\u0000$input")).toString();
+
+  /// Checks [input] against the stored verifier (see [PinVerifier]),
+  /// replacing a verifier of an earlier version once it matched.
+  Future<bool> _matches(final String input, final String stored) async {
+    if (_justVerified == _token(input)) return true;
+    if (!PinVerifier.verify(stored, input)) return false;
+    if (PinVerifier.needsUpgrade(stored)) {
+      await secureStorage.write(key: _verifierKey, value: PinVerifier.create(input));
+    }
+    _justVerified = _token(input);
+    return true;
+  }
+
   @override
   Future<void> encode(final String input) async {
-    final List<int> bytes = utf8.encode(input);
-    final Digest sha512Hash = sha512.convert(bytes);
-    var valInput = await secureStorage.read(key: "FlutterSecureStorageValueOutcome._$key");
+    var valInput = await secureStorage.read(key: _verifierKey);
     if (valInput == null) {
-      await secureStorage.write(
-        key: "FlutterSecureStorageValueOutcome._$key",
-        value: sha512Hash.toString(),
-      );
-      valInput = await secureStorage.read(
-        key: "FlutterSecureStorageValueOutcome._$key",
-      );
+      // Only setup may create the verifier. On a screen that verifies, a
+      // missing verifier means incomplete stored state: accepting the input
+      // would make whatever was typed the new PIN.
+      if (!canWrite) {
+        if (CupcakeConfig.instance.debug) {
+          throw Exception("DEBUG_ONLY: no verifier stored for $key");
+        }
+        throw Exception("Invalid password");
+      }
+      // The PIN itself is never stored: only a salted, slow hash of it.
+      valInput = PinVerifier.create(input);
+      await secureStorage.write(key: _verifierKey, value: valInput);
+      _justVerified = _token(input);
     }
-    if (sha512Hash.toString() != valInput && verifyMatching) {
+    if (verifyMatching && !await _matches(input, valInput)) {
       if (CupcakeConfig.instance.debug) {
         throw Exception("Input doesn't match the secure element value");
       }
@@ -60,10 +85,8 @@ class FlutterSecureStorageValueOutcome implements ValueOutcome {
 
   @override
   Future<String> decode(final String output) async {
-    final List<int> bytes = utf8.encode(output);
-    final Digest sha512Hash = sha512.convert(bytes);
-    final valInput = await secureStorage.read(key: "FlutterSecureStorageValueOutcome._$key");
-    if (sha512Hash.toString() != valInput && verifyMatching) {
+    final valInput = await secureStorage.read(key: _verifierKey);
+    if (verifyMatching && (valInput == null || !await _matches(output, valInput))) {
       return "";
       // NOTE: Fallback to user input if the secure element value is not matching.
       // throw Exception("Input doesn't match the secure element value for $key ($valInput != $sha512Hash)");

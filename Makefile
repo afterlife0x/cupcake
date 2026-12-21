@@ -1,4 +1,4 @@
-include .env
+-include .env
 UNAME := $(shell uname)
 
 all: libs_android_build libs_ios_build prepare_dev
@@ -42,6 +42,5 @@ mwebd_ios:
 	cd external/cake_wallet/scripts/ios && bash ./build_mwebd.sh --dont-install
 
 prepare_dev:
-	cd external/cake_wallet/scripts && bash ./prepare_torch.sh
-	cd external/cake_wallet && flutter pub get
+	flutter pub get
 	./.tooling/prepare_dev.sh

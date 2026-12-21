@@ -58,7 +58,6 @@ class ZcashWalletCreation extends WalletCreation {
   Coin get coin => Zcash();
 
   Future<void> errorHandler(final Object error) async {
-    print("error: $error");
     return;
   }
 

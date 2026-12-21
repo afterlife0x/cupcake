@@ -4,8 +4,11 @@ import 'package:cupcake/views/abstract.dart';
 import 'package:cupcake/gen/assets.gen.dart';
 import 'package:cupcake/views/onboarding_screen.dart';
 import 'package:cupcake/views/widgets/buttons/long_primary.dart';
+import 'package:cupcake/views/widgets/buttons/long_secondary.dart';
 import 'package:cupcake/views/widgets/guarded_gesture_detector.dart';
 import 'package:flutter/material.dart';
+import 'package:cupcake/views/guardian_scanner.dart';
+import 'package:guardian_transfer/guardian_transfer.dart';
 
 class InitialSetupScreen extends AbstractView {
   InitialSetupScreen({super.key});
@@ -67,11 +70,26 @@ class InitialSetupScreen extends AbstractView {
 
   @override
   Widget? bottomNavigationBar(final BuildContext context) {
-    return LongPrimaryButton(
-      text: L.continue_,
-      onPressed: () async {
-        await OnboardingScreen().push(context);
-      },
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FutureBuilder<bool>(
+          future: GuardianTransfer.available,
+          builder: (final context, final snapshot) => snapshot.data == true
+              ? LongSecondaryButton(
+                  T,
+                  text: guardianStrings(context).offlineGuardians,
+                  onPressed: () => GuardianTransfer.openCustodyPage(context, scanGuardian),
+                )
+              : const SizedBox.shrink(),
+        ),
+        LongPrimaryButton(
+          text: L.continue_,
+          onPressed: () async {
+            await OnboardingScreen().push(context);
+          },
+        ),
+      ],
     );
   }
 }

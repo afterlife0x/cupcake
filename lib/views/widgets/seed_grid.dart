@@ -26,12 +26,10 @@ class SeedPhraseGridWidget extends StatelessWidget {
         mainAxisSpacing: 8.0,
         crossAxisSpacing: 8.0,
       ),
-      itemBuilder: (final BuildContext context, int index) {
-        if (index == list.length - 1 && list.length % 3 == 1) {
+      itemBuilder: (final BuildContext context, final int position) {
+        final index = position == list.length ? position - 1 : position;
+        if (position == list.length - 1 && list.length % 3 == 1) {
           return const SizedBox();
-        }
-        if (index == list.length && list.length % 3 == 1) {
-          index--;
         }
         final item = list[index];
         final numberCount = index + 1;

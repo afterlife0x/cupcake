@@ -1,7 +1,7 @@
+import 'package:cupcake/utils/biometric_secret.dart';
 import 'package:cupcake/utils/config.dart';
 import 'package:cupcake/utils/form/abstract_form_element.dart';
 import 'package:cupcake/utils/form/pin_form_element.dart';
-import 'package:cupcake/utils/secure_storage.dart';
 import 'package:cupcake/view_model/abstract.dart';
 import 'package:flutter/material.dart';
 import 'package:local_auth/local_auth.dart';
@@ -84,10 +84,9 @@ abstract class FormBuilderViewModelBase extends ViewModel with Store {
       if (!didAuthenticate) {
         throw Exception(L.error_didnt_authenticate);
       }
-      await secureStorage.write(
-        key: "UI.${e.valueOutcome.uniqueId}",
-        value: e.ctrl.text,
-      );
+      if (!await BiometricSecret.store(e.valueOutcome.uniqueId, e.ctrl.text)) {
+        throw Exception(L.error_didnt_authenticate);
+      }
       CupcakeConfig.instance.biometricEnabled = true;
       CupcakeConfig.instance.save();
       if (c!.mounted) {

@@ -9,6 +9,37 @@ rootProject.buildDir = '../build'
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
+// Flutter 3.50.1's Android embedding depends on androidx libraries (fragment
+// 1.7, window 1.2) that require compileSdk 34 or later, and AGP 9 enforces it.
+// Some plugins still compile against 33 (bdk_flutter): raise only those.
+// compileSdk does not change minSdk or targetSdk.
+subprojects {
+    plugins.withId('com.android.library') {
+        androidComponents.finalizeDsl { android ->
+            if (android.compileSdk != null && android.compileSdk < 34) {
+                android.compileSdk = 36
+            }
+        }
+    }
+}
+// Gradle 9 removed Project.exec(Closure). The cargokit scripts of bdk_flutter and
+// zkool still call project.exec { } from their task actions: give every plugin
+// project an `exec` that runs through ExecOperations with the same semantics.
+abstract class CargokitExecSupport {
+    @javax.inject.Inject
+    abstract org.gradle.process.ExecOperations getExecOperations()
+}
+subprojects { project ->
+    def execOperations = project.objects.newInstance(CargokitExecSupport).execOperations
+    project.extensions.extraProperties.set('exec', { Closure body ->
+        execOperations.exec({ spec ->
+            def configure = body.clone()
+            configure.resolveStrategy = Closure.DELEGATE_FIRST
+            configure.delegate = spec
+            configure.call(spec)
+        } as Action)
+    })
+}
 subprojects {
     project.evaluationDependsOn(':app')
 }

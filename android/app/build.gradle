@@ -28,6 +28,12 @@ if (flutterVersionName == null) {
     flutterVersionName = '1.0'
 }
 
+// The offline release must keep its original network permissions. Debug and
+// profile already declare INTERNET for Flutter tooling.
+def previewNetwork = (project.findProperty('dart-defines') ?: '').tokenize(',').any {
+    new String(it.decodeBase64(), 'UTF-8') == 'CAKE_ANDROID_MULTISIG=true'
+}
+
 android {
     namespace "com.cakewallet.cupcake"
     compileSdk flutter.compileSdkVersion
@@ -44,6 +50,9 @@ android {
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
+        if (previewNetwork) {
+            release.manifest.srcFile 'src/multisig/AndroidManifest.xml'
+        }
     }
 
     defaultConfig {

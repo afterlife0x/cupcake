@@ -14,8 +14,8 @@ pushd lib/l10n
     done
 popd
 
-dart run build_runner build --delete-conflicting-outputs
+flutter gen-l10n
+dart run flutter_gen:flutter_gen_command
+dart run build_runner build
 dart fix --apply lib/
 dart format lib/
-
-flutter gen-l10n

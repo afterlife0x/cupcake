@@ -75,7 +75,7 @@ abstract class OpenWalletViewModelBase extends ViewModel with Store {
 
   Future<bool> checkWalletPassword() async {
     try {
-      return coinWalletInfo.checkWalletPassword(await walletPassword.value);
+      return await coinWalletInfo.checkWalletPassword(await walletPassword.value);
     } catch (e) {
       return false;
     }

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:bdk_flutter/bdk_flutter.dart';
 import 'package:cupcake/coins/abstract/address.dart' hide Address;
 import 'package:cupcake/coins/abstract/coin.dart';
@@ -36,29 +34,22 @@ class BDKWalletWrapper {
 
   Future<bool> sign({required final PartiallySignedTransaction psbt}) async {
     bool ret = false;
-    var previous = psbt.asString();
-    log(previous);
     for (final wallet in w) {
       ret = ret ||
           wallet.sign(
             psbt: psbt,
             signOptions: SignOptions(
               trustWitnessUtxo: true,
-              allowAllSighashes: true,
+              // Only SIGHASH_ALL (or the taproot default): the confirmation shows
+              // every output and the fee, and a NONE or SINGLE signature would not
+              // commit to what the owner approved.
+              allowAllSighashes: false,
               removePartialSigs: false,
               tryFinalize: true,
               signWithTapInternalKey: true,
               allowGrinding: true,
             ),
           );
-      final next = psbt.asString();
-      if (previous == next) {
-        print("next is equal to previous, nothing changed");
-      } else {
-        print("previous different than next");
-        log(next);
-        previous = next;
-      }
     }
     return ret;
   }
@@ -117,7 +108,6 @@ class BitcoinWallet implements CoinWallet {
         // final psbt = /* works: bluewallet, bitcoin 4 test tx (2) */ await PartiallySignedTransaction.fromString("cHNidP8BAHECAAAAAdKLQbS4HhnB/MuYEqjOEpzd8/kTGraE6NqF0vnB7GPfAAAAAAD/////AlDDAAAAAAAAFgAUaXyHTaChttVprWwbuVyDxduR/Bnj9wEAAAAAABYAFP5EnxiEYlz2AxgEyGDMD8IA192tAAAAAAABAR/DvwIAAAAAABYAFJ+oANsY68w7Ewwy6Yz7s4r5rY7HIgYDOiWkNsuiP6TMX41+GmLqChr/LNCwCsqyRDKTLo7NmtsYAAAAAFQAAIAAAACAAAAAgAAAAAAAAAAAAAAiAgPtwyobZcT8BKCBakO23ImJt+xl+x/GCEIrT7ruxxziZhgAAAAAVAAAgAAAAIAAAACAAQAAACAAAAAA",);
 
         final psbt = await PartiallySignedTransaction.fromString(ur.base64);
-        print(psbt.asString());
 
         final Map<BitcoinAddress, BitcoinAmount> destMap = {};
         final tx = psbt.extractTx();

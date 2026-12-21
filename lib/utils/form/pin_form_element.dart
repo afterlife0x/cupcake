@@ -1,7 +1,7 @@
+import 'package:cupcake/utils/biometric_secret.dart';
 import 'package:cupcake/utils/config.dart';
 import 'package:cupcake/utils/form/abstract_form_element.dart';
 import 'package:cupcake/utils/form/abstract_value_outcome.dart';
-import 'package:cupcake/utils/secure_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:mobx/mobx.dart';
@@ -43,20 +43,14 @@ abstract class PinFormElementBase extends FormElement with Store {
         !CupcakeConfig.instance.canUseInsecureBiometric) {
       return;
     }
-    bool didAuthenticate = false;
+    // The system shows Face ID or Touch ID itself: the keychain item can only
+    // be read after it succeeds.
+    String? value;
     try {
-      didAuthenticate = await auth.authenticate(
-        localizedReason: 'Authenticate...',
-        options: const AuthenticationOptions(
-          useErrorDialogs: true,
-          biometricOnly: true,
-        ),
-      );
+      value = await BiometricSecret.read(valueOutcome.uniqueId, reason: 'Authenticate...');
     } catch (e) {
-      didAuthenticate = false;
+      value = null;
     }
-    if (!didAuthenticate) return;
-    final value = await secureStorage.read(key: "UI.${valueOutcome.uniqueId}");
     if (value == null) return;
     ctrl.text = value;
     await Future.delayed(Duration.zero);

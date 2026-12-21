@@ -28,6 +28,11 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  # Shared with Cake Wallet through the external/cake_wallet submodule.
+  guardian_transfer:
+    path: external/cake_wallet/packages/guardian_transfer
+  cake_multisig:
+    path: external/cake_wallet/packages/cake_multisig
   flutter:
     sdk: flutter
 
@@ -35,7 +40,10 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.6
   monero:
-    path: .cache/monero_c/33671871de3d51696b66ffb3bd94f744e26974f6/impls/monero.dart
+    git:
+      url: https://github.com/mrcyjanek/monero_c.git
+      ref: 33671871de3d51696b66ffb3bd94f744e26974f6
+      path: impls/monero.dart
   path: ^1.9.0
   path_provider: ^2.1.5
   path_provider_android: ^2.2.12
@@ -115,8 +123,6 @@ dependency_overrides:
   web: ^0.5.0
   intl: 0.20.2
   flutter_rust_bridge: 2.11.1
-  zkool:
-    path: /Users/user/work/zkool2
   bdk_flutter:
     git:
       url: https://github.com/MrCyjaneK/bdk-flutter.git
@@ -137,6 +143,11 @@ flutter_gen:
 # The following section is specific to Flutter packages.
 flutter:
   generate: true
+  config:
+    # Cupcake keeps CocoaPods as its iOS dependency manager. This avoids
+    # generating Swift Package references that are not present in the legacy
+    # Runner Xcode project.
+    enable-swift-package-manager: false
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

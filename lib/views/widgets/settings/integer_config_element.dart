@@ -2,6 +2,7 @@ import 'package:cupcake/l10n/app_localizations.dart';
 import 'package:cupcake/utils/alerts/widget.dart';
 import 'package:cupcake/utils/config.dart';
 import 'package:cupcake/views/widgets/base_text_form_field.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 class IntegerConfigElement extends StatelessWidget {
@@ -23,6 +24,7 @@ class IntegerConfigElement extends StatelessWidget {
     return ListTile(
       title: Text(title),
       onLongPress: () {
+        if (!kDebugMode) return;
         CupcakeConfig.instance.debug = true;
         CupcakeConfig.instance.save();
       },

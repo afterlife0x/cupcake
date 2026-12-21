@@ -31,6 +31,7 @@ class UnconfirmedTransactionView {
   Future<dynamic> pushReplacement(final BuildContext context) async {
     final navigator = Navigator.of(context);
     await navigator.maybePop();
+    if (!navigator.mounted) return null;
     return showModalBottomSheet(
       context: navigator.context,
       isScrollControlled: true,
