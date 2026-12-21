@@ -165,7 +165,8 @@ class HomeScreen extends AbstractView {
               : const SizedBox.shrink(),
         ),
         // Beta: sign with a multisig group, phones side by side.
-        if (Platform.isIOS || (Platform.isAndroid && const bool.fromEnvironment('CAKE_ANDROID_MULTISIG')))
+        if (Platform.isIOS ||
+            (Platform.isAndroid && const bool.fromEnvironment('CAKE_ANDROID_MULTISIG')))
           LongSecondaryButton(
             T,
             text: L.multisig,

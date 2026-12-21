@@ -23,7 +23,8 @@ Future<bool> _authorize(final BuildContext context, final String reason) async {
     // prompt returns false without an exception.
     if (context.mounted) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          SnackBar(content: Text(guardianStrings(context).couldNotCompleteAction)));
+        SnackBar(content: Text(guardianStrings(context).couldNotCompleteAction)),
+      );
     }
     return false;
   } on Exception {
@@ -93,8 +94,7 @@ Future<MultisigStore> _cupcakeMultisigStore() =>
     _multisigStore ??= getApplicationSupportDirectory().then(
       (final directory) => MultisigStore(
         directory,
-        authorize: (final context) =>
-            _authorize(context, Coin.L.multisig_auth_reason),
+        authorize: (final context) => _authorize(context, Coin.L.multisig_auth_reason),
         nearbyBrand: cupcakeNearbyBrand,
         checkConnection: () async {
           if (!CupcakeConfig.instance.multisigNetwork) {

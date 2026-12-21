@@ -25,6 +25,9 @@ jobs:
       - name: Git submodule update
         run: |
           git submodule update --init --recursive
+      - name: Install Android NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ANDROID_NDK_VERSION" > /dev/null
       - name: Build monero_c
         run: |
           git config --global user.email "builds@cakewallet.com"

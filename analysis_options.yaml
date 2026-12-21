@@ -3,6 +3,9 @@ analyzer:
     implementation_imports: ignore
     must_be_immutable: ignore
     overridden_fields: ignore
+    # Flutter 3.50 deprecates material.dart/cupertino.dart, and `dart fix` in .tooling/format.sh
+    # then rewrites the imports to packages this app does not use yet, which breaks the build.
+    deprecated_member_use: ignore
   exclude:
     - '**.g.dart'
     - 'external/**'
