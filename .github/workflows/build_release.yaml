@@ -28,6 +28,9 @@ jobs:
       - name: Install Android NDK
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ANDROID_NDK_VERSION" > /dev/null
+      - name: Add Rust targets for Android
+        run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
       - name: Build monero_c
         run: |
           git config --global user.email "builds@cakewallet.com"
