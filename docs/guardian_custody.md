@@ -1,8 +1,13 @@
-# Guardian custody (iOS 17+)
+# Guardian custody
+
+Needs iOS 17+ with Secure Enclave or Android 12+ with a hardware Keystore. It has
+not run on a physical Android phone yet, and the details below describe iOS. For
+Android, see `packages/guardian_transfer/docs/android.md` in the Cake Wallet checkout.
 
 Cupcake can keep one Guardian share for a Cake Wallet user. It never
 reconstructs a wallet and never derives wallet keys: it stores one encrypted
-share and returns it to the owner on request.
+share and returns it to the owner on request. It takes shares of formats 1 and 2.
+Older versions of Cupcake refuse format 2.
 
 The protocol, the vault and the custodian screens live in the
 `guardian_transfer` package of Cake Wallet
@@ -18,6 +23,8 @@ model are described in Cake Wallet's `docs/guardians.md`.
   link routing is disabled because links are handled by the inbox. It also
   declares `NSLocalNetworkUsageDescription` and the `_cake-nearby` Bonjour
   service for Receive nearby.
+- `android/app/src/main/`: the same links, with an intent filter in
+  `AndroidManifest.xml` and the same inbox in `MainActivity.kt`.
 - `lib/main.dart`: processes those links and, after device authentication,
   resumes a pending setup when the app returns to the foreground.
 - “Offline Guardians” on the home screen and on the initial setup screen, so a

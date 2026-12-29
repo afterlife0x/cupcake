@@ -4,7 +4,7 @@
 
 This is an unofficial reference fork by [@afterlife0x](https://github.com/afterlife0x). [Cake Wallet example](https://github.com/afterlife0x/cake_wallet/tree/main) · [Upstream README](UPSTREAM.md) · [Verification guide](docs/community/TESTING.md)
 
-The images below show earlier laboratory builds. They illustrate the interaction. They are separate from test results for this revision.
+The images below illustrate the interaction. They come from earlier builds and are separate from test results for this revision.
 
 ![Two phones progressing from discovery to symbol comparison and custody confirmation](docs/community/nearby.gif)
 
@@ -12,9 +12,9 @@ The images below show earlier laboratory builds. They illustrate the interaction
 
 | Component | Independent project | Source snapshot |
 |---|---|---|
-| Guardians | [Dart SDK](https://github.com/afterlife0x/threshold_recovery) | [`cdbc9424978b`](https://github.com/afterlife0x/threshold_recovery/commit/cdbc9424978bc7af7c8eb7fff9c97bdd64f4fccd) |
-| Nearby | [Dart SDK](https://github.com/afterlife0x/nearby_protocol) | [`7601c01a5b2f`](https://github.com/afterlife0x/nearby_protocol/commit/7601c01a5b2f4a0dcf3de16f959c02715c3b5a5f) |
-| Monero multisig | [Dart SDK](https://github.com/afterlife0x/monero_multisig) | [`028a70244a61`](https://github.com/afterlife0x/monero_multisig/commit/028a70244a611d483f48bc1354b6d8dc51fbffd3) |
+| Guardians | [Dart SDK](https://github.com/afterlife0x/threshold_recovery) | [`15954e66dc5a`](https://github.com/afterlife0x/threshold_recovery/commit/15954e66dc5acb07fe4238771217f6020d44e384) |
+| Nearby | [Dart SDK](https://github.com/afterlife0x/nearby_protocol) | [`a46ab1dce0dc`](https://github.com/afterlife0x/nearby_protocol/commit/a46ab1dce0dce3e56c841e998eb7414dd353bddc) |
+| Monero multisig | [Dart SDK](https://github.com/afterlife0x/monero_multisig) | [`f0ab0f6d59e3`](https://github.com/afterlife0x/monero_multisig/commit/f0ab0f6d59e3df9b1c76357adba34c815f633ef2) |
 
 ## Build the reference
 
